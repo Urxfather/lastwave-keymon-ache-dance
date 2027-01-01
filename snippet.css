@@ -1,3 +1,13 @@
+
+[data-lw="immersive-player-dock"],
+[data-lw="immersive-player-dock"] .immersive-dock-center,
+[data-lw="immersive-player-dock"] [data-lw="player-seekbar"],
+[data-lw="immersive-player-dock"] .wave-hslider,
+[data-lw="immersive-player-dock"] .hslider-thumb-rail,
+[data-lw="immersive-player-dock"] .hslider-thumb-mover {
+  overflow: visible !important;
+}
+
 /* Keymon Ache Dance — Keymon Ache grooves in his signature Toyland style
    right on top of the player progress bar playhead. */
 
@@ -14,7 +24,7 @@
 
 /* Toyland sky-blue to gold progress fill */
 [data-lw="player-bar"] [data-lw="player-seekbar"] .dock-slider-fill,
-[data-lw="immersive-player-dock"] [data-lw="player-seekbar"] .dock-slider-fill {
+[data-lw="immersive-player-dock"] [data-lw="player-seekbar"] .hslider-fill {
   background: linear-gradient(
     90deg,
     #1382c9,
@@ -32,7 +42,7 @@
 
 /* Keep playhead visible at all times so Keymon stays on stage */
 [data-lw="player-bar"] [data-lw="player-seekbar"] .dock-slider-thumb,
-[data-lw="immersive-player-dock"] [data-lw="player-seekbar"] .dock-slider-thumb {
+[data-lw="immersive-player-dock"] [data-lw="player-seekbar"] .hslider-thumb {
   opacity: 1 !important;
   overflow: visible !important;
   z-index: 4 !important;
@@ -48,7 +58,7 @@
 
 /* Dancing Keymon Ache 8-frame sprite anchored to the seekbar thumb */
 [data-lw="player-bar"] [data-lw="player-seekbar"] .dock-slider-thumb::before,
-[data-lw="immersive-player-dock"] [data-lw="player-seekbar"] .dock-slider-thumb::before {
+[data-lw="immersive-player-dock"] [data-lw="player-seekbar"] .hslider-thumb::before {
   content: "" !important;
   position: absolute !important;
   inset: auto !important;
@@ -79,7 +89,7 @@
 }
 
 /* Larger Keymon in fullscreen / immersive Now Playing dock */
-[data-lw="immersive-player-dock"] [data-lw="player-seekbar"] .dock-slider-thumb::before {
+[data-lw="immersive-player-dock"] [data-lw="player-seekbar"] .hslider-thumb::before {
   width: 40px !important;
   height: 40px !important;
   margin-left: -20px !important;
@@ -91,7 +101,7 @@
 
 /* Floating music notes above Keymon */
 [data-lw="player-bar"] [data-lw="player-seekbar"] .dock-slider-thumb::after,
-[data-lw="immersive-player-dock"] [data-lw="player-seekbar"] .dock-slider-thumb::after {
+[data-lw="immersive-player-dock"] [data-lw="player-seekbar"] .hslider-thumb::after {
   content: "" !important;
   position: absolute !important;
   inset: auto !important;
@@ -144,15 +154,15 @@
 /* Pause Keymon when playback is paused or idle */
 [data-lw="player-bar"]:has(.dock-play[aria-label="Play"]) [data-lw="player-seekbar"] .dock-slider-thumb::before,
 [data-lw="player-bar"]:has(.dock-play:disabled) [data-lw="player-seekbar"] .dock-slider-thumb::before,
-[data-lw="immersive-player-dock"]:has(.dock-play[aria-label="Play"]) [data-lw="player-seekbar"] .dock-slider-thumb::before,
-[data-lw="immersive-player-dock"]:has(.dock-play:disabled) [data-lw="player-seekbar"] .dock-slider-thumb::before {
+[data-lw="immersive-player-dock"]:has(.immersive-play[aria-label^="Play"]) [data-lw="player-seekbar"] .dock-slider-thumb::before,
+[data-lw="immersive-player-dock"]:has(.immersive-play:disabled) [data-lw="player-seekbar"] .dock-slider-thumb::before {
   animation-play-state: paused !important;
 }
 
 [data-lw="player-bar"]:has(.dock-play[aria-label="Play"]) [data-lw="player-seekbar"] .dock-slider-thumb::after,
 [data-lw="player-bar"]:has(.dock-play:disabled) [data-lw="player-seekbar"] .dock-slider-thumb::after,
-[data-lw="immersive-player-dock"]:has(.dock-play[aria-label="Play"]) [data-lw="player-seekbar"] .dock-slider-thumb::after,
-[data-lw="immersive-player-dock"]:has(.dock-play:disabled) [data-lw="player-seekbar"] .dock-slider-thumb::after {
+[data-lw="immersive-player-dock"]:has(.immersive-play[aria-label^="Play"]) [data-lw="player-seekbar"] .dock-slider-thumb::after,
+[data-lw="immersive-player-dock"]:has(.immersive-play:disabled) [data-lw="player-seekbar"] .dock-slider-thumb::after {
   opacity: 0 !important;
   animation-play-state: paused !important;
 }
